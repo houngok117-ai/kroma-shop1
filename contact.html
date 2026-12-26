@@ -26,6 +26,7 @@
             --surface: #ffffff;
         }
 
+        /* FIXED: Changed '-' to '*' */
         * {
             margin: 0;
             padding: 0;
@@ -38,6 +39,7 @@
             font-family: 'Kantumruy Pro', sans-serif;
             background-color: var(--bg);
             color: var(--ink);
+            overflow-x: hidden;
         }
 
         /* Sticky Navigation */
@@ -218,18 +220,48 @@
             color: var(--accent);
         }
 
-        /* Responsive Navbar */
+        /* FIXED: Mobile & Tablet Navigation */
         @media (max-width: 900px) {
-            .logo-link { margin-left: 0; }
-            .nav-icons { margin-right: 0; }
-            .nav-links { position: static; transform: none; margin: 0 auto; gap: 14px; }
+            .menu {
+                flex-wrap: wrap;
+                height: auto;
+                padding: 10px 16px;
+                gap: 10px;
+                justify-content: space-between;
+            }
+            .logo-link {
+                margin-left: 0;
+            }
+            .nav-icons {
+                margin-left: 0;
+                margin-right: 0;
+                gap: 14px;
+            }
+            .nav-links {
+                position: static;
+                transform: none;
+                width: 100%;
+                order: 3;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 14px;
+                padding-top: 8px;
+                border-top: 1px solid var(--border);
+            }
+            .nav-dropdown {
+                height: auto;
+            }
+            .dropdown-menu {
+                top: 100%;
+                margin-top: 8px;
+            }
         }
 
         /* Contact Hero */
         .contact-hero {
             background-color: var(--surface);
             border-bottom: 1px solid var(--border);
-            padding: 52px 30px;
+            padding: 52px 24px;
             text-align: center;
         }
         .contact-hero-inner {
@@ -264,7 +296,7 @@
         .contact-container {
             max-width: 1220px;
             margin: 40px auto 56px;
-            padding: 0 30px;
+            padding: 0 24px;
         }
         .section-header {
             display: flex;
@@ -438,7 +470,7 @@
         .site-footer {
             background-color: var(--surface);
             border-top: 2px solid var(--accent-soft);
-            padding: 44px 30px 24px;
+            padding: 44px 24px 24px;
             color: var(--muted);
         }
         .footer-inner {
@@ -546,22 +578,6 @@
             text-decoration: underline;
         }
     </style>
-    <style>
-       *, *::before, *::after { box-sizing: border-box; }
-       html, body { max-width: 100%; overflow-x: hidden; }
-       img { max-width: 100%; height: auto; }
-       nav, .navbar, .nav-links, .grid, .row, .cards { max-width: 100%; flex-wrap: wrap; }
-
-       @media (max-width: 768px) {
-      .navbar, .nav-links, .grid, .row, .cards, .products-grid {
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 12px;
-      }
-     }
-    </style>
-      
 </head>
 <body>
     <nav class="menu">

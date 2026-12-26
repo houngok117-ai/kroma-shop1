@@ -26,18 +26,22 @@
             --surface: #ffffff;
         }
 
-        * {
+        *, *::before, *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
         html {
             scroll-behavior: smooth;
+            max-width: 100%;
+            overflow-x: hidden;
         }
         body {
             font-family: 'Kantumruy Pro', sans-serif;
             background-color: var(--bg);
             color: var(--ink);
+            max-width: 100%;
+            overflow-x: hidden;
         }
 
         /* Sticky Navigation */
@@ -51,6 +55,7 @@
             display: flex;
             align-items: center;
             height: 56px;
+            max-width: 100%;
         }
         .logo-link {
             display: inline-flex;
@@ -65,6 +70,7 @@
         .logo-left {
             height: 34px;
             width: auto;
+            max-width: 100%;
             display: block;
         }
         .nav-links {
@@ -214,6 +220,48 @@
         }
         .lang-btn:hover {
             color: var(--accent);
+        }
+
+        /* Mobile & Tablet Navigation */
+        @media (max-width: 900px) {
+            .menu {
+                flex-wrap: wrap;
+                height: auto;
+                padding: 10px 16px;
+                gap: 10px;
+                justify-content: space-between;
+            }
+            .logo-link {
+                margin-left: 0;
+            }
+            .nav-icons {
+                margin-left: 0;
+                margin-right: 0;
+                gap: 14px;
+            }
+            .nav-links {
+                position: static;
+                transform: none;
+                width: 100%;
+                order: 3;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 14px;
+                padding-top: 8px;
+                border-top: 1px solid var(--border);
+            }
+            .nav-dropdown {
+                height: auto;
+            }
+            .dropdown-menu {
+                top: 100%;
+                margin-top: 8px;
+            }
+            .search-bar-wrap {
+                position: relative;
+                top: auto;
+                padding: 10px 16px;
+            }
         }
 
         /* Expandable Search Bar Below Header */
@@ -467,8 +515,22 @@
             }
         }
         @media (max-width: 640px) {
+            .slider {
+                height: 200px;
+            }
+            .category-bar {
+                padding: 14px 16px;
+                gap: 16px;
+            }
+            .shop-container {
+                padding: 0 16px;
+            }
             .product-grid {
                 grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+            .product-img {
+                height: 170px;
             }
         }
 
@@ -574,6 +636,9 @@
             }
         }
         @media (max-width: 560px) {
+            .site-footer {
+                padding: 32px 16px 20px;
+            }
             .footer-inner {
                 grid-template-columns: 1fr;
             }
@@ -581,6 +646,7 @@
         .footer-brand img {
             height: 32px;
             width: auto;
+            max-width: 100%;
             margin-bottom: 10px;
             display: block;
         }
@@ -899,22 +965,6 @@
             transform: translateY(0);
         }
     </style>
-
-    <style>
-       *, *::before, *::after { box-sizing: border-box; }
-          html, body { max-width: 100%; overflow-x: hidden; }
-          img { max-width: 100%; height: auto; }
-          nav, .navbar, .nav-links, .grid, .row, .cards { max-width: 100%; flex-wrap: wrap; }
-
-          @media (max-width: 768px) {
-         .navbar, .nav-links, .grid, .row, .cards, .products-grid {
-         display: flex;
-         flex-direction: column;
-         align-items: stretch;
-         gap: 12px;
-        }
-        }
-    </style>
 </head>
 <body>
     <nav class="menu">
@@ -953,7 +1003,7 @@
                 <i class="fa-solid fa-bag-shopping"></i>
                 <span class="cart-count" id="cartCount">0</span>
             </a>
-            <a href="#login" aria-label="Login"><i class="fa-regular fa-user"></i></a>
+            <a href="contact.html" aria-label="Login"><i class="fa-regular fa-user"></i></a>
 
             <!-- Khmer / English Language Switcher -->
             <div class="lang-switch">
@@ -1675,7 +1725,7 @@
                     <li><a href="index.html" data-en="Home" data-km="ទំព័រដើម">Home</a></li>
                     <li><a href="index.html#shop" data-en="Shop All" data-km="ទំនិញទាំងអស់">Shop All</a></li>
                     <li><a href="about.html" data-en="About Us" data-km="អំពីយើង">About Us</a></li>
-                    <li><a href="#contact" data-en="Contact Us" data-km="ទំនាក់ទំនងយើង">Contact Us</a></li>
+                    <li><a href="contact.html" data-en="Contact Us" data-km="ទំនាក់ទំនងយើង">Contact Us</a></li>
                 </ul>
             </div>
 
@@ -1894,13 +1944,20 @@
         function setLang(lang, btn) {
             currentLang = lang;
             document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
+            if (btn) {
+                btn.classList.add('active');
+            } else {
+                const target = document.querySelector(`.lang-btn[onclick*="'${lang}'"]`);
+                if (target) target.classList.add('active');
+            }
 
             document.querySelectorAll('[data-en]').forEach(el => {
                 el.textContent = el.getAttribute('data-' + lang);
             });
 
             searchInput.placeholder = searchInput.getAttribute('data-placeholder-' + lang);
+            document.documentElement.lang = lang;
+            localStorage.setItem('kroma_lang', lang);
             filterProducts();
         }
 
@@ -1946,7 +2003,6 @@
             modalTitle.textContent = titleText;
             modalPrice.textContent = newPriceText;
 
-            // Color choices
             const customColors = card.getAttribute('data-colors');
             const colors = customColors
                 ? customColors.split(',').map(c => c.trim()).filter(Boolean)
@@ -1973,7 +2029,6 @@
                 modalColors.appendChild(btn);
             });
 
-            // Size choices
             let sizes = ['S', 'M', 'L', 'XL'];
             if (sizeType === 'shoes') sizes = ['39', '40', '41', '42', '43'];
             else if (sizeType === 'onesize') sizes = ['One Size'];
@@ -2050,6 +2105,11 @@
                     : `Added ${title} (${selectedSize}, ${selectedColor}) x${modalQty} to bag`
             );
         }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('kroma_lang') || 'en';
+            setLang(savedLang);
+        });
     </script>
 </body>
 </html>
