@@ -42,12 +42,16 @@
             color: var(--ink);
             max-width: 100%;
             overflow-x: hidden;
+            padding-top: 56px;
         }
 
-        /* Sticky Navigation */
+        /* Fixed Navigation */
         .menu {
-            position: sticky;
+            position: fixed;
             top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
             z-index: 1000;
             background-color: var(--surface);
             border-bottom: 1px solid var(--border);
@@ -55,7 +59,6 @@
             display: flex;
             align-items: center;
             height: 56px;
-            max-width: 100%;
         }
         .logo-link {
             display: inline-flex;
@@ -224,6 +227,9 @@
 
         /* Mobile & Tablet Navigation */
         @media (max-width: 900px) {
+            body {
+                padding-top: 96px;
+            }
             .menu {
                 flex-wrap: wrap;
                 height: auto;
@@ -258,8 +264,7 @@
                 margin-top: 8px;
             }
             .search-bar-wrap {
-                position: relative;
-                top: auto;
+                top: 96px;
                 padding: 10px 16px;
             }
         }
@@ -267,8 +272,11 @@
         /* Expandable Search Bar Below Header */
         .search-bar-wrap {
             display: none;
-            position: sticky;
+            position: fixed;
             top: 56px;
+            left: 0;
+            right: 0;
+            width: 100%;
             z-index: 990;
             background-color: var(--surface);
             border-bottom: 1px solid var(--border);
@@ -346,7 +354,7 @@
             display: block;
         }
 
-        /* Compact Poster Banner Slider (Clean Neutral Styling) */
+        /* Compact Poster Banner Slider */
         .slider {
             position: relative;
             width: 100%;
@@ -734,7 +742,7 @@
             text-decoration: underline;
         }
 
-        /* ================= PRODUCT QUICK-VIEW MODAL ================= */
+        /* ================= SHARED MODAL OVERLAY ================= */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -943,6 +951,169 @@
             background-color: var(--accent-hover);
         }
 
+        /* ================= CART DRAWER ================= */
+        .cart-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.45);
+            z-index: 2100;
+        }
+        .cart-backdrop.open {
+            display: block;
+            animation: fade 0.18s ease;
+        }
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 400px;
+            max-width: 100vw;
+            height: 100vh;
+            background-color: var(--surface);
+            border-left: 1px solid var(--border);
+            z-index: 2200;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -12px 0 32px rgba(0, 0, 0, 0.14);
+            transition: right 0.25s ease;
+        }
+        .cart-drawer.open {
+            right: 0;
+        }
+        .cart-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .cart-header h3 {
+            font-size: 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .cart-empty {
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+            padding: 48px 16px;
+        }
+        .cart-item {
+            display: grid;
+            grid-template-columns: 64px 1fr auto;
+            gap: 12px;
+            border: 1px solid var(--border);
+            background-color: var(--bg);
+            padding: 10px;
+            align-items: center;
+        }
+        .cart-item img {
+            width: 64px;
+            height: 76px;
+            object-fit: cover;
+            display: block;
+            background-color: var(--accent-soft);
+        }
+        .cart-item-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 2px;
+        }
+        .cart-item-meta {
+            font-size: 11px;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+        .cart-item-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .cart-item-price {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent);
+        }
+        .cart-qty-box {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid var(--border);
+            background-color: var(--surface);
+        }
+        .cart-qty-box button {
+            width: 24px;
+            height: 24px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .cart-qty-box span {
+            min-width: 22px;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .cart-remove-btn {
+            background: none;
+            border: none;
+            color: var(--muted);
+            cursor: pointer;
+            font-size: 13px;
+            align-self: start;
+        }
+        .cart-remove-btn:hover {
+            color: #9e2a2b;
+        }
+        .cart-footer {
+            padding: 16px 20px;
+            border-top: 1px solid var(--border);
+            background-color: var(--bg);
+        }
+        .cart-subtotal-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .cart-subtotal-val {
+            color: var(--accent);
+        }
+        .cart-actions {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8px;
+        }
+        .cart-clear-btn {
+            padding: 0 12px;
+            border: 1px solid var(--border);
+            background-color: var(--surface);
+            color: var(--muted);
+            font-family: 'Kantumruy Pro', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        .cart-clear-btn:hover {
+            color: #9e2a2b;
+            border-color: #9e2a2b;
+        }
+
         /* Simple Toast Confirmation */
         .toast {
             position: fixed;
@@ -971,7 +1142,7 @@
         <a href="index.html" class="logo-link" aria-label="KROMA Home" onclick="scrollToTop(event)">
             <img src="logo.png" class="logo-left" alt="KROMA Logo">
         </a>
-        
+
         <div class="nav-links">
             <a href="index.html" data-en="Home" data-km="ទំព័រដើម">Home</a>
 
@@ -999,11 +1170,10 @@
             <a href="#search" id="searchToggleBtn" aria-label="Search" onclick="toggleSearchBar(event)">
                 <i class="fa-solid fa-magnifying-glass"></i>
             </a>
-            <a href="#cart" aria-label="Shop Bag">
+            <a href="#cart" id="cartToggleBtn" aria-label="Shop Bag" onclick="openCartDrawer(event)">
                 <i class="fa-solid fa-bag-shopping"></i>
                 <span class="cart-count" id="cartCount">0</span>
             </a>
-            <a href="contact.html" aria-label="Login"><i class="fa-regular fa-user"></i></a>
 
             <!-- Khmer / English Language Switcher -->
             <div class="lang-switch">
@@ -1735,8 +1905,8 @@
                 <p><i class="fa-solid fa-phone"></i> <span>+855 12 345 678</span></p>
                 <p><i class="fa-regular fa-envelope"></i> <span>hello@kroma-store.com</span></p>
                 <div class="social-row">
-                    <a href="#telegram" class="social-btn" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
-                    <a href="#facebook" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://web.telegram.org/k/#@L_ho111" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                    <a href="https://www.facebook.com/still.houng" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
                     <a href="#instagram" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
                     <a href="#tiktok" class="social-btn" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
                 </div>
@@ -1748,6 +1918,30 @@
             <a href="#home" class="back-top" onclick="scrollToTop(event)" data-en="Back to Top ↑" data-km="ទៅកាន់ផ្នែកខាងលើ ↑">Back to Top ↑</a>
         </div>
     </footer>
+
+    <!-- Cart Drawer -->
+    <div class="cart-backdrop" id="cartBackdrop" onclick="closeCartDrawer()"></div>
+    <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+        <div class="cart-header">
+            <h3 id="cartDrawerTitle" data-en="Your Bag" data-km="កន្ត្រករបស់អ្នក">Your Bag</h3>
+            <button type="button" class="modal-close" style="position:static;" onclick="closeCartDrawer()" aria-label="Close Cart">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="cart-items" id="cartItemsList"></div>
+
+        <div class="cart-footer">
+            <div class="cart-subtotal-row">
+                <span data-en="Subtotal" data-km="សរុប">Subtotal</span>
+                <span class="cart-subtotal-val" id="cartSubtotal">$0.00</span>
+            </div>
+            <div class="cart-actions">
+                <button type="button" class="modal-add-btn" onclick="checkoutCart()" data-en="Checkout" data-km="បញ្ជាទិញ">Checkout</button>
+                <button type="button" class="cart-clear-btn" onclick="clearCart()" data-en="Clear" data-km="សម្អាត">Clear</button>
+            </div>
+        </div>
+    </aside>
 
     <!-- Product Quick-View Size & Color Modal -->
     <div class="modal-overlay" id="productModal" onclick="closeModalOnBackdrop(event)">
@@ -1797,6 +1991,9 @@
     <div class="toast" id="toastMsg"></div>
 
     <script>
+        // Telegram username (without @)
+        const TELEGRAM_USERNAME = 'L_hou111';
+
         // --- Smooth Scroll to Top on Logo Click ---
         function scrollToTop(e) {
             if (e) e.preventDefault();
@@ -1957,8 +2154,9 @@
 
             searchInput.placeholder = searchInput.getAttribute('data-placeholder-' + lang);
             document.documentElement.lang = lang;
-            localStorage.setItem('kroma_lang', lang);
+            try { localStorage.setItem('kroma_lang', lang); } catch (_) {}
             filterProducts();
+            renderCart();
         }
 
         // --- Color Swatch Map ---
@@ -1973,6 +2171,143 @@
             Cream: '#f3ead8',
             Silver: '#c0c4c8'
         };
+
+        // --- Cart State & Drawer ---
+        const cartDrawer = document.getElementById('cartDrawer');
+        const cartBackdrop = document.getElementById('cartBackdrop');
+        const cartToggleBtn = document.getElementById('cartToggleBtn');
+        const cartItemsList = document.getElementById('cartItemsList');
+        const cartSubtotalEl = document.getElementById('cartSubtotal');
+        const cartCountEl = document.getElementById('cartCount');
+
+        let cartItems = [];
+        try {
+            const savedCart = JSON.parse(localStorage.getItem('kroma_cart') || '[]');
+            if (Array.isArray(savedCart)) cartItems = savedCart;
+        } catch (_) {}
+
+        function saveCart() {
+            try { localStorage.setItem('kroma_cart', JSON.stringify(cartItems)); } catch (_) {}
+        }
+
+        function openCartDrawer(e) {
+            if (e) e.preventDefault();
+            renderCart();
+            cartDrawer.classList.add('open');
+            cartBackdrop.classList.add('open');
+            cartToggleBtn.classList.add('active-icon');
+        }
+
+        function closeCartDrawer() {
+            cartDrawer.classList.remove('open');
+            cartBackdrop.classList.remove('open');
+            cartToggleBtn.classList.remove('active-icon');
+        }
+
+        function parsePrice(priceStr) {
+            const matches = String(priceStr).match(/\d+(?:\.\d{2})?/g);
+            return matches ? parseFloat(matches[matches.length - 1]) : 0;
+        }
+
+        function addToCart(item) {
+            const existing = cartItems.find(
+                i => i.title === item.title && i.color === item.color && i.size === item.size
+            );
+            if (existing) {
+                existing.qty += item.qty;
+            } else {
+                cartItems.push(item);
+            }
+            saveCart();
+            renderCart();
+        }
+
+        function updateCartQty(index, delta) {
+            if (!cartItems[index]) return;
+            cartItems[index].qty += delta;
+            if (cartItems[index].qty <= 0) {
+                cartItems.splice(index, 1);
+            }
+            saveCart();
+            renderCart();
+        }
+
+        function removeCartItem(index) {
+            cartItems.splice(index, 1);
+            saveCart();
+            renderCart();
+        }
+
+        function clearCart() {
+            cartItems = [];
+            saveCart();
+            renderCart();
+            showToast(currentLang === 'km' ? 'បានសម្អាតកន្ត្រក' : 'Bag cleared');
+        }
+
+        function buildTelegramOrderUrl(items, subtotal) {
+            const header = currentLang === 'km'
+                ? 'ការបញ្ជាទិញ KROMA'
+                : 'KROMA Order Inquiry';
+            const lines = [
+                header,
+                ...items.map((item, i) =>
+                    `${i + 1}. ${item.title} (${item.color}, ${item.size}) x${item.qty} — $${(item.price * item.qty).toFixed(2)}`
+                ),
+                `${currentLang === 'km' ? 'សរុប' : 'Subtotal'}: $${subtotal.toFixed(2)}`
+            ];
+            return `https://t.me/${TELEGRAM_USERNAME}?text=${encodeURIComponent(lines.join('\n'))}`;
+        }
+
+        function checkoutCart() {
+            if (!cartItems.length) {
+                showToast(currentLang === 'km' ? 'កន្ត្រករបស់អ្នកទទេ' : 'Your bag is empty');
+                return;
+            }
+            const subtotal = cartItems.reduce((sum, i) => sum + i.price * i.qty, 0);
+            const url = buildTelegramOrderUrl(cartItems, subtotal);
+            closeCartDrawer();
+            window.open(url, '_blank', 'noopener,noreferrer');
+            showToast(currentLang === 'km' ? 'កំពុងបើក Telegram...' : 'Opening Telegram...');
+        }
+
+        function renderCart() {
+            const totalQty = cartItems.reduce((sum, i) => sum + i.qty, 0);
+            const subtotal = cartItems.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+            cartCountEl.textContent = totalQty;
+            cartSubtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+
+            if (!cartItems.length) {
+                cartItemsList.innerHTML = `<div class="cart-empty">${
+                    currentLang === 'km'
+                        ? 'មិនទាន់មានទំនិញក្នុងកន្ត្រកនៅឡើយទេ។'
+                        : 'Your bag is currently empty.'
+                }</div>`;
+                return;
+            }
+
+            cartItemsList.innerHTML = cartItems.map((item, idx) => `
+                <div class="cart-item">
+                    <img src="${item.img}" alt="${item.title}">
+                    <div>
+                        <div class="cart-item-title">${item.title}</div>
+                        <div class="cart-item-meta">${item.color} · ${item.size}</div>
+                        <div class="cart-item-bottom">
+                            <span class="cart-item-price">$${(item.price * item.qty).toFixed(2)}</span>
+                            <div class="cart-qty-box">
+                                <button type="button" onclick="updateCartQty(${idx}, -1)">−</button>
+                                <span>${item.qty}</span>
+                                <button type="button" onclick="updateCartQty(${idx}, 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="cart-remove-btn" onclick="removeCartItem(${idx})" aria-label="Remove item">
+                        <i class="fa-regular fa-trash-can"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
 
         // --- Product Quick-View Size & Color Modal ---
         const modal = document.getElementById('productModal');
@@ -2072,9 +2407,12 @@
             if (e.target === modal) closeProductModal();
         }
 
+        // --- Keyboard Escape Handling ---
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
-                if (modal.classList.contains('open')) {
+                if (cartDrawer.classList.contains('open')) {
+                    closeCartDrawer();
+                } else if (modal.classList.contains('open')) {
                     closeProductModal();
                 } else if (searchBarWrap.classList.contains('open')) {
                     toggleSearchBar();
@@ -2082,8 +2420,7 @@
             }
         });
 
-        // --- Simple Cart Counter & Toast ---
-        let bagTotal = 0;
+        // --- Simple Toast ---
         let toastTimer;
 
         function showToast(text) {
@@ -2095,9 +2432,15 @@
         }
 
         function confirmModalAdd() {
-            bagTotal += modalQty;
-            document.getElementById('cartCount').textContent = bagTotal;
             const title = modalTitle.textContent;
+            addToCart({
+                title,
+                img: modalImg.getAttribute('src'),
+                price: parsePrice(modalPrice.textContent),
+                color: selectedColor,
+                size: selectedSize,
+                qty: modalQty
+            });
             closeProductModal();
             showToast(
                 currentLang === 'km'
@@ -2107,8 +2450,10 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
-            const savedLang = localStorage.getItem('kroma_lang') || 'en';
+            let savedLang = 'en';
+            try { savedLang = localStorage.getItem('kroma_lang') || 'en'; } catch (_) {}
             setLang(savedLang);
+            renderCart();
         });
     </script>
 </body>
