@@ -1156,7 +1156,7 @@
                     <a href="#hoodie-section" onclick="closeShopMenu()" data-en="Hoodies" data-km="អាវហ៊ូឌី">Hoodies</a>
                     <a href="#jacket-section" onclick="closeShopMenu()" data-en="Jackets" data-km="អាវក្រៅ">Jackets</a>
                     <a href="#pants-section" onclick="closeShopMenu()" data-en="Pants & Shorts" data-km="ខោជើងវែង និងខោខ្លី">Pants & Shorts</a>
-                    <a href="#accessories-section" onclick="closeShopMenu()" data-en="Accessories" data-km="គ្រឿងបន្ថែម និងស្បែកជើង">Accessories</a>
+                    <a href="#shoes-section" onclick="closeShopMenu()" data-en="Shoes" data-km="ស្បែកជើង">Shoes</a>
                     <div class="dropdown-divider"></div>
                     <a href="#shop" onclick="closeShopMenu()" data-en="All Products" data-km="ទំនិញទាំងអស់">All Products</a>
                 </div>
@@ -1279,18 +1279,18 @@
         <section class="category-section" id="tshirt-section">
             <div class="section-header">
                 <h2 data-en="T-Shirts" data-km="អាវយឺត">T-Shirts</h2>
-                <span class="item-count" data-en="10 Items" data-km="៥ ម៉ូត">5 Items</span>
+                <span class="item-count" data-en="5 Items" data-km="៥ ម៉ូត">5 Items</span>
             </div>
 
             <div class="product-grid">
-              <div class="product-card" data-colors="Black, White, Beige">
-                   <div class="product-img"><img src="tshirt1.jpg" alt="Classic White Tee"></div>
-                 <div class="product-info">
-                     <h3 class="product-title" data-en="Classic White Tee" data-km="អាវយឺតពណ៌ស">Classic White Tee</h3>
-                      <p class="product-price">$14.00</p>
-                     <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
-                 </div>
-               </div>
+                <div class="product-card" data-colors="Black, White, Beige">
+                    <div class="product-img"><img src="tshirt1.jpg" alt="Classic White Tee"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Classic White Tee" data-km="អាវយឺតពណ៌ស">Classic White Tee</h3>
+                        <p class="product-price">$14.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
 
                 <div class="product-card" data-colors="Black, White, Beige">
                     <div class="product-img"><img src="tshirt2.jpg" alt="Oversized Black Tee"></div>
@@ -1330,6 +1330,7 @@
                         <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
                     </div>
                 </div>
+            </div>
         </section>
 
         <!-- ================= 2. HOODIES (05 ITEMS) ================= -->
@@ -1387,6 +1388,7 @@
                         <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
                     </div>
                 </div>
+            </div>
         </section>
 
         <!-- ================= 3. JACKETS (05 ITEMS) ================= -->
@@ -1444,6 +1446,7 @@
                         <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
                     </div>
                 </div>
+            </div>
         </section>
 
         <!-- ================= 4. PANTS & SHORTS (05 ITEMS) ================= -->
@@ -1498,9 +1501,10 @@
                         <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
                     </div>
                 </div>
+            </div>
         </section>
 
-        <!-- ================= 5.SHOES (05 ITEMS) ================= -->
+        <!-- ================= 5. SHOES (05 ITEMS) ================= -->
         <section class="category-section" id="shoes-section">
             <div class="section-header">
                 <h2 data-en="Shoes" data-km="ស្បែកជើង">Shoes</h2>
@@ -1552,6 +1556,7 @@
                         <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
                     </div>
                 </div>
+            </div>
         </section>
     </main>
 
@@ -1572,7 +1577,7 @@
                     <li><a href="index.html#hoodie-section" data-en="Hoodies" data-km="អាវហ៊ូឌី">Hoodies</a></li>
                     <li><a href="index.html#jacket-section" data-en="Jackets" data-km="អាវក្រៅ">Jackets</a></li>
                     <li><a href="index.html#pants-section" data-en="Pants & Shorts" data-km="ខោជើងវែង និងខោខ្លី">Pants & Shorts</a></li>
-                    <li><a href="index.html#accessories-section" data-en="Accessories & Shoes" data-km="គ្រឿងបន្ថែម និងស្បែកជើង">Accessories & Shoes</a></li>
+                    <li><a href="index.html#shoes-section" data-en="Shoes" data-km="ស្បែកជើង">Shoes</a></li>
                 </ul>
             </div>
 
@@ -1678,8 +1683,8 @@
     <div class="toast" id="toastMsg"></div>
 
     <script>
-        // Telegram username (without @)
-        const TELEGRAM_USERNAME = 'L_hou111';
+        // Telegram username (without @) for fallback links
+        const TELEGRAM_USERNAME = 'L_ho111';
 
         // --- Smooth Scroll to Top on Logo Click ---
         function scrollToTop(e) {
@@ -1825,8 +1830,11 @@
 
         // --- Language Switcher Logic ---
         let currentLang = 'en';
+        window.currentLang = currentLang;
+
         function setLang(lang, btn) {
             currentLang = lang;
+            window.currentLang = lang;
             document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
             if (btn) {
                 btn.classList.add('active');
@@ -1868,12 +1876,16 @@
         const cartCountEl = document.getElementById('cartCount');
 
         let cartItems = [];
+        window.cartItems = cartItems;
         try {
             const savedCart = JSON.parse(localStorage.getItem('kroma_cart') || '[]');
-            if (Array.isArray(savedCart)) cartItems = savedCart;
+            if (Array.isArray(savedCart)) {
+                cartItems.push(...savedCart);
+            }
         } catch (_) {}
 
         function saveCart() {
+            window.cartItems = cartItems;
             try { localStorage.setItem('kroma_cart', JSON.stringify(cartItems)); } catch (_) {}
         }
 
@@ -1926,7 +1938,7 @@
         }
 
         function clearCart() {
-            cartItems = [];
+            cartItems.length = 0;
             saveCart();
             renderCart();
             showToast(currentLang === 'km' ? 'បានសម្អាតកន្ត្រក' : 'Bag cleared');
@@ -1944,18 +1956,6 @@
                 `${currentLang === 'km' ? 'សរុប' : 'Subtotal'}: $${subtotal.toFixed(2)}`
             ];
             return `https://t.me/${TELEGRAM_USERNAME}?text=${encodeURIComponent(lines.join('\n'))}`;
-        }
-
-        function checkoutCart() {
-            if (!cartItems.length) {
-                showToast(currentLang === 'km' ? 'កន្ត្រករបស់អ្នកទទេ' : 'Your bag is empty');
-                return;
-            }
-            const subtotal = cartItems.reduce((sum, i) => sum + i.price * i.qty, 0);
-            const url = buildTelegramOrderUrl(cartItems, subtotal);
-            closeCartDrawer();
-            window.open(url, '_blank', 'noopener,noreferrer');
-            showToast(currentLang === 'km' ? 'កំពុងបើក Telegram...' : 'Opening Telegram...');
         }
 
         function renderCart() {
@@ -2097,7 +2097,10 @@
         // --- Keyboard Escape Handling ---
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
-                if (cartDrawer.classList.contains('open')) {
+                const checkoutModal = document.getElementById('checkoutModal');
+                if (checkoutModal && checkoutModal.classList.contains('open')) {
+                    closeCheckoutModal();
+                } else if (cartDrawer.classList.contains('open')) {
                     closeCartDrawer();
                 } else if (modal.classList.contains('open')) {
                     closeProductModal();
@@ -2143,5 +2146,159 @@
             renderCart();
         });
     </script>
+
+<script>
+    (function () {
+        const BACKEND_URL =
+            location.hostname === 'localhost' || location.hostname === '127.0.0.1'
+                ? `${location.origin}/api/telegram-checkout`
+                : 'https://YOUR-DEPLOYED-BACKEND.onrender.com/api/telegram-checkout';
+
+        function formatInvoice(items, subtotal, phone, location, lang) {
+            const invoiceNo = 'KRM-' + Date.now().toString().slice(-6);
+            const title = lang === 'km' ? `🧾 វិក្កយបត្រ KROMA (${invoiceNo})` : `🧾 KROMA INVOICE (${invoiceNo})`;
+            const lines = items.map((item, idx) => {
+                const qty = Number(item.qty || 1);
+                const price = Number(item.price || 0);
+                return `${idx + 1}. ${item.title} (${item.color}, ${item.size}) x${qty} — $${(price * qty).toFixed(2)}`;
+            });
+            return [
+                title,
+                '----------------------',
+                ...lines,
+                '----------------------',
+                `${lang === 'km' ? '💰 សរុប' : '💰 Subtotal'}: $${Number(subtotal).toFixed(2)}`,
+                `${lang === 'km' ? '📞 លេខទូរស័ព្ទ' : '📞 Phone'}: ${phone}`,
+                `${lang === 'km' ? '📍 ទីតាំង' : '📍 Location'}: ${location}`
+            ].join('\n');
+        }
+
+        window.openCheckoutModal = function () {
+            document.getElementById('checkoutModal').classList.add('open');
+        };
+
+        window.closeCheckoutModal = function () {
+            document.getElementById('checkoutModal').classList.remove('open');
+        };
+
+        window.getMyGPS = function () {
+            const locInput = document.getElementById('custLocation');
+            const lang = window.currentLang || 'en';
+            if (!navigator.geolocation) {
+                showToast(lang === 'km' ? 'កម្មវិធីរុករកមិនគាំទ្រ GPS ទេ' : 'GPS not supported');
+                return;
+            }
+            showToast(lang === 'km' ? 'កំពុងទាញយកទីតាំង...' : 'Getting location...');
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    const { latitude, longitude } = pos.coords;
+                    locInput.value = `https://maps.google.com/?q=${latitude},${longitude}`;
+                    showToast(lang === 'km' ? 'បានបញ្ចូលទីតាំង GPS' : 'GPS location added');
+                },
+                () => {
+                    showToast(lang === 'km' ? 'មិនអាចទាញយកទីតាំងបានទេ' : 'Unable to get GPS location');
+                }
+            );
+        };
+
+        window.checkoutCart = function () {
+            const items = Array.isArray(window.cartItems) ? window.cartItems : [];
+            const lang = window.currentLang || 'en';
+            if (!items.length) {
+                showToast(lang === 'km' ? 'កន្ត្រករបស់អ្នកទទេ' : 'Your bag is empty');
+                return;
+            }
+            closeCartDrawer();
+            openCheckoutModal();
+        };
+
+        window.submitTelegramOrder = async function (e) {
+            e.preventDefault();
+            const items = Array.isArray(window.cartItems) ? window.cartItems : [];
+            const lang = window.currentLang || 'en';
+            const phone = document.getElementById('custPhone').value.trim();
+            const location = document.getElementById('custLocation').value.trim();
+            const btn = document.getElementById('confirmOrderBtn');
+
+            if (!items.length) return;
+
+            btn.disabled = true;
+            btn.textContent = lang === 'km' ? 'កំពុងផ្ញើ...' : 'Sending...';
+
+            const subtotal = items.reduce((sum, i) => sum + Number(i.price || 0) * Number(i.qty || 1), 0);
+            const fallbackText = formatInvoice(items, subtotal, phone, location, lang);
+
+            try {
+                const res = await fetch(BACKEND_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ items, subtotal, phone, location, lang })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || !data.ok) throw new Error(data.error || 'Backend checkout failed');
+
+                window.cartItems.length = 0;
+                saveCart();
+                renderCart();
+                closeCheckoutModal();
+                document.getElementById('checkoutForm').reset();
+                showToast(lang === 'km' ? 'បានផ្ញើវិក្កយបត្រ និងរូបភាពទៅ Telegram!' : 'Invoice & photos sent to Telegram!');
+            } catch (err) {
+                console.error(err);
+                const fallbackUrl = `https://t.me/L_ho111?text=${encodeURIComponent(fallbackText)}`;
+                closeCheckoutModal();
+                window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+                showToast(lang === 'km' ? 'កំពុងបើក Telegram...' : 'Opening Telegram...');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = lang === 'km' ? 'ផ្ញើការបញ្ជាទិញទៅ Telegram' : 'Send Order to Telegram';
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('checkout') === '1' && Array.isArray(window.cartItems) && window.cartItems.length > 0) {
+                openCheckoutModal();
+            }
+        });
+    })();
+</script>
+
+
+    <div class="modal-overlay" id="checkoutModal" onclick="if(event.target === this) closeCheckoutModal()">
+        <div class="modal-box" style="grid-template-columns: 1fr; max-width: 440px; padding: 26px 24px;">
+            <button type="button" class="modal-close" onclick="closeCheckoutModal()" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div>
+                <div class="modal-category" data-en="Order Details" data-km="ព័ត៌មានការបញ្ជាទិញ">Order Details</div>
+                <h3 class="modal-title" style="margin-bottom: 14px;" data-en="Delivery Information" data-km="ព័ត៌មានដឹកជញ្ជូន">Delivery Information</h3>
+
+                <form id="checkoutForm" onsubmit="submitTelegramOrder(event)" style="display:flex; flex-direction:column; gap:12px;">
+                    <div>
+                        <label class="option-label" for="custPhone" data-en="Phone Number *" data-km="លេខទូរស័ព្ទ *">Phone Number *</label>
+                        <input type="tel" id="custPhone" required placeholder="e.g. 093 962 851"
+                               style="width:100%; padding:10px 12px; border:1px solid var(--border); font-family:inherit; font-size:13px;" />
+                    </div>
+
+                    <div>
+                        <label class="option-label" for="custLocation" data-en="Delivery Location / Address *" data-km="ទីតាំងដឹកជញ្ជូន / អាសយដ្ឋាន *">Delivery Location / Address *</label>
+                        <textarea id="custLocation" required rows="3" placeholder="e.g. Street, Sangkat, Khan, Phnom Penh (or Google Maps link)"
+                                  style="width:100%; padding:10px 12px; border:1px solid var(--border); font-family:inherit; font-size:13px; resize:vertical;"></textarea>
+                    </div>
+
+                    <button type="button" onclick="getMyGPS()" class="cart-clear-btn" style="padding:8px 12px; text-transform:none; font-size:12px;">
+                        <i class="fa-solid fa-location-crosshairs"></i>
+                        <span data-en="Use Current GPS Location" data-km="ប្រើទីតាំង GPS បច្ចុប្បន្ន">Use Current GPS Location</span>
+                    </button>
+
+                    <button type="submit" id="confirmOrderBtn" class="modal-add-btn" style="margin-top:6px;" data-en="Send Order to Telegram" data-km="ផ្ញើការបញ្ជាទិញទៅ Telegram">
+                        Send Order to Telegram
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
 </body>
 </html>

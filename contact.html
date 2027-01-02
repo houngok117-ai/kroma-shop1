@@ -747,7 +747,7 @@
                     <a href="index.html#hoodie-section" onclick="closeShopMenu()" data-en="Hoodies" data-km="អាវហ៊ូឌី">Hoodies</a>
                     <a href="index.html#jacket-section" onclick="closeShopMenu()" data-en="Jackets" data-km="អាវក្រៅ">Jackets</a>
                     <a href="index.html#pants-section" onclick="closeShopMenu()" data-en="Pants & Shorts" data-km="ខោជើងវែង និងខោខ្លី">Pants & Shorts</a>
-                    <a href="index.html#accessories-section" onclick="closeShopMenu()" data-en="Accessories & Shoes" data-km="គ្រឿងបន្ថែម និងស្បែកជើង">Accessories & Shoes</a>
+                    <a href="index.html#shoes-section" onclick="closeShopMenu()" data-en="Shoes" data-km="ស្បែកជើង">Shoes</a>
                     <div class="dropdown-divider"></div>
                     <a href="index.html#shop" onclick="closeShopMenu()" data-en="All Products" data-km="ទំនិញទាំងអស់">All Products</a>
                 </div>
@@ -808,7 +808,7 @@
                         <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
                         <div class="info-text">
                             <h4 data-en="Phone" data-km="លេខទូរស័ព្ទ">Phone</h4>
-                            <p><a href="tel:+85512345678">+855 93 96 28 51</a></p>
+                            <p><a href="tel:+85593962851">+855 93 96 28 51</a></p>
                         </div>
                     </div>
 
@@ -856,7 +856,7 @@
                     <li><a href="index.html#hoodie-section" data-en="Hoodies" data-km="អាវហ៊ូឌី">Hoodies</a></li>
                     <li><a href="index.html#jacket-section" data-en="Jackets" data-km="អាវក្រៅ">Jackets</a></li>
                     <li><a href="index.html#pants-section" data-en="Pants & Shorts" data-km="ខោជើងវែង និងខោខ្លី">Pants & Shorts</a></li>
-                    <li><a href="index.html#accessories-section" data-en="Accessories & Shoes" data-km="គ្រឿងបន្ថែម និងស្បែកជើង">Accessories & Shoes</a></li>
+                    <li><a href="index.html#shoes-section" data-en="Shoes" data-km="ស្បែកជើង">Shoes</a></li>
                 </ul>
             </div>
 
@@ -911,190 +911,175 @@
     <!-- Toast Notification -->
     <div class="toast" id="toastMsg"></div>
 
-    <script>
-        // Telegram username (without @)
-        const TELEGRAM_USERNAME = 'L_hou111';
-        let currentLang = 'en';
+<script>
+    const TELEGRAM_USERNAME = 'L_ho111';
+    let currentLang = 'en';
 
-        // --- Shop Dropdown Menu ---
-        const shopDropdown = document.getElementById('shopDropdown');
-        function toggleShopMenu(e) {
-            e.preventDefault();
-            e.stopPropagation();
-            shopDropdown.classList.toggle('open');
+    const shopDropdown = document.getElementById('shopDropdown');
+    function toggleShopMenu(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        shopDropdown.classList.toggle('open');
+    }
+    function closeShopMenu() {
+        shopDropdown.classList.remove('open');
+    }
+    document.addEventListener('click', (e) => {
+        if (!shopDropdown.contains(e.target)) {
+            closeShopMenu();
         }
-        function closeShopMenu() {
-            shopDropdown.classList.remove('open');
-        }
-        document.addEventListener('click', (e) => {
-            if (!shopDropdown.contains(e.target)) {
-                closeShopMenu();
-            }
+    });
+
+    function applyLang(lang) {
+        currentLang = lang;
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+        const target = document.querySelector(`.lang-btn[onclick*="'${lang}'"]`);
+        if (target) target.classList.add('active');
+
+        document.querySelectorAll('[data-en]').forEach(el => {
+            el.textContent = el.getAttribute('data-' + lang);
         });
+        document.documentElement.lang = lang;
+        try { localStorage.setItem('kroma_lang', lang); } catch (_) {}
+    }
 
-        // --- Language Switcher with localStorage ---
-        function setLang(lang, btn) {
-            currentLang = lang;
+    function setLang(lang, btn) {
+        applyLang(lang);
+        if (btn) {
             document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-            if (btn) {
-                btn.classList.add('active');
-            } else {
-                const target = document.querySelector(`.lang-btn[onclick*="'${lang}'"]`);
-                if (target) target.classList.add('active');
-            }
-            document.querySelectorAll('[data-en]').forEach(el => {
-                el.textContent = el.getAttribute('data-' + lang);
-            });
-            document.documentElement.lang = lang;
-            localStorage.setItem('kroma_lang', lang);
-            renderCart();
+            btn.classList.add('active');
         }
+        renderCart();
+    }
 
-        // --- Cart State & Drawer (Synced with index.html & about.html via localStorage) ---
-        const cartDrawer = document.getElementById('cartDrawer');
-        const cartBackdrop = document.getElementById('cartBackdrop');
-        const cartToggleBtn = document.getElementById('cartToggleBtn');
-        const cartItemsList = document.getElementById('cartItemsList');
-        const cartSubtotalEl = document.getElementById('cartSubtotal');
-        const cartCountEl = document.getElementById('cartCount');
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartBackdrop = document.getElementById('cartBackdrop');
+    const cartToggleBtn = document.getElementById('cartToggleBtn');
+    const cartItemsList = document.getElementById('cartItemsList');
+    const cartSubtotalEl = document.getElementById('cartSubtotal');
+    const cartCountEl = document.getElementById('cartCount');
 
-        let cartItems = [];
+    let cartItems = [];
+    try {
+        const savedCart = JSON.parse(localStorage.getItem('kroma_cart') || '[]');
+        if (Array.isArray(savedCart)) cartItems = savedCart;
+    } catch (_) {}
+
+    function saveCart() {
+        try { localStorage.setItem('kroma_cart', JSON.stringify(cartItems)); } catch (_) {}
+    }
+
+    function openCartDrawer(e) {
+        if (e) e.preventDefault();
         try {
-            const savedCart = JSON.parse(localStorage.getItem('kroma_cart') || '[]');
-            if (Array.isArray(savedCart)) cartItems = savedCart;
+            const latestCart = JSON.parse(localStorage.getItem('kroma_cart') || '[]');
+            if (Array.isArray(latestCart)) cartItems = latestCart;
         } catch (_) {}
+        renderCart();
+        cartDrawer.classList.add('open');
+        cartBackdrop.classList.add('open');
+        cartToggleBtn.classList.add('active-icon');
+    }
 
-        function saveCart() {
-            try { localStorage.setItem('kroma_cart', JSON.stringify(cartItems)); } catch (_) {}
-        }
+    function closeCartDrawer() {
+        cartDrawer.classList.remove('open');
+        cartBackdrop.classList.remove('open');
+        cartToggleBtn.classList.remove('active-icon');
+    }
 
-        function openCartDrawer(e) {
-            if (e) e.preventDefault();
-            try {
-                const latestCart = JSON.parse(localStorage.getItem('kroma_cart') || '[]');
-                if (Array.isArray(latestCart)) cartItems = latestCart;
-            } catch (_) {}
-            renderCart();
-            cartDrawer.classList.add('open');
-            cartBackdrop.classList.add('open');
-            cartToggleBtn.classList.add('active-icon');
-        }
-
-        function closeCartDrawer() {
-            cartDrawer.classList.remove('open');
-            cartBackdrop.classList.remove('open');
-            cartToggleBtn.classList.remove('active-icon');
-        }
-
-        function updateCartQty(index, delta) {
-            if (!cartItems[index]) return;
-            cartItems[index].qty += delta;
-            if (cartItems[index].qty <= 0) {
-                cartItems.splice(index, 1);
-            }
-            saveCart();
-            renderCart();
-        }
-
-        function removeCartItem(index) {
+    function updateCartQty(index, delta) {
+        if (!cartItems[index]) return;
+        cartItems[index].qty += delta;
+        if (cartItems[index].qty <= 0) {
             cartItems.splice(index, 1);
-            saveCart();
-            renderCart();
+        }
+        saveCart();
+        renderCart();
+    }
+
+    function removeCartItem(index) {
+        cartItems.splice(index, 1);
+        saveCart();
+        renderCart();
+    }
+
+    function clearCart() {
+        cartItems = [];
+        saveCart();
+        renderCart();
+        showToast(currentLang === 'km' ? 'បានសម្អាតកន្ត្រក' : 'Bag cleared');
+    }
+
+    function checkoutCart() {
+        if (!cartItems.length) {
+            showToast(currentLang === 'km' ? 'កន្ត្រករបស់អ្នកទទេ' : 'Your bag is empty');
+            return;
+        }
+        saveCart();
+        closeCartDrawer();
+        window.location.href = 'index.html?checkout=1';
+    }
+
+    function renderCart() {
+        const totalQty = cartItems.reduce((sum, i) => sum + i.qty, 0);
+        const subtotal = cartItems.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+        cartCountEl.textContent = totalQty;
+        cartSubtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+
+        if (!cartItems.length) {
+            cartItemsList.innerHTML = `<div class="cart-empty">${
+                currentLang === 'km'
+                    ? 'មិនទាន់មានទំនិញក្នុងកន្ត្រកនៅឡើយទេ។'
+                    : 'Your bag is currently empty.'
+            }</div>`;
+            return;
         }
 
-        function clearCart() {
-            cartItems = [];
-            saveCart();
-            renderCart();
-            showToast(currentLang === 'km' ? 'បានសម្អាតកន្ត្រក' : 'Bag cleared');
-        }
-
-        function buildTelegramOrderUrl(items, subtotal) {
-            const header = currentLang === 'km'
-                ? 'ការបញ្ជាទិញ KROMA'
-                : 'KROMA Order Inquiry';
-            const lines = [
-                header,
-                ...items.map((item, i) =>
-                    `${i + 1}. ${item.title} (${item.color}, ${item.size}) x${item.qty} — $${(item.price * item.qty).toFixed(2)}`
-                ),
-                `${currentLang === 'km' ? 'សរុប' : 'Subtotal'}: $${subtotal.toFixed(2)}`
-            ];
-            return `https://t.me/${TELEGRAM_USERNAME}?text=${encodeURIComponent(lines.join('\n'))}`;
-        }
-
-        function checkoutCart() {
-            if (!cartItems.length) {
-                showToast(currentLang === 'km' ? 'កន្ត្រករបស់អ្នកទទេ' : 'Your bag is empty');
-                return;
-            }
-            const subtotal = cartItems.reduce((sum, i) => sum + i.price * i.qty, 0);
-            const url = buildTelegramOrderUrl(cartItems, subtotal);
-            closeCartDrawer();
-            window.open(url, '_blank', 'noopener,noreferrer');
-            showToast(currentLang === 'km' ? 'កំពុងបើក Telegram...' : 'Opening Telegram...');
-        }
-
-        function renderCart() {
-            const totalQty = cartItems.reduce((sum, i) => sum + i.qty, 0);
-            const subtotal = cartItems.reduce((sum, i) => sum + i.price * i.qty, 0);
-
-            cartCountEl.textContent = totalQty;
-            cartSubtotalEl.textContent = `$${subtotal.toFixed(2)}`;
-
-            if (!cartItems.length) {
-                cartItemsList.innerHTML = `<div class="cart-empty">${
-                    currentLang === 'km'
-                        ? 'មិនទាន់មានទំនិញក្នុងកន្ត្រកនៅឡើយទេ។'
-                        : 'Your bag is currently empty.'
-                }</div>`;
-                return;
-            }
-
-            cartItemsList.innerHTML = cartItems.map((item, idx) => `
-                <div class="cart-item">
-                    <img src="${item.img}" alt="${item.title}">
-                    <div>
-                        <div class="cart-item-title">${item.title}</div>
-                        <div class="cart-item-meta">${item.color} · ${item.size}</div>
-                        <div class="cart-item-bottom">
-                            <span class="cart-item-price">$${(item.price * item.qty).toFixed(2)}</span>
-                            <div class="cart-qty-box">
-                                <button type="button" onclick="updateCartQty(${idx}, -1)">−</button>
-                                <span>${item.qty}</span>
-                                <button type="button" onclick="updateCartQty(${idx}, 1)">+</button>
-                            </div>
+        cartItemsList.innerHTML = cartItems.map((item, idx) => `
+            <div class="cart-item">
+                <img src="${item.img}" alt="${item.title}">
+                <div>
+                    <div class="cart-item-title">${item.title}</div>
+                    <div class="cart-item-meta">${item.color} · ${item.size}</div>
+                    <div class="cart-item-bottom">
+                        <span class="cart-item-price">$${(item.price * item.qty).toFixed(2)}</span>
+                        <div class="cart-qty-box">
+                            <button type="button" onclick="updateCartQty(${idx}, -1)">−</button>
+                            <span>${item.qty}</span>
+                            <button type="button" onclick="updateCartQty(${idx}, 1)">+</button>
                         </div>
                     </div>
-                    <button type="button" class="cart-remove-btn" onclick="removeCartItem(${idx})" aria-label="Remove item">
-                        <i class="fa-regular fa-trash-can"></i>
-                    </button>
                 </div>
-            `).join('');
+                <button type="button" class="cart-remove-btn" onclick="removeCartItem(${idx})" aria-label="Remove item">
+                    <i class="fa-regular fa-trash-can"></i>
+                </button>
+            </div>
+        `).join('');
+    }
+
+    let toastTimer;
+    function showToast(text) {
+        const toast = document.getElementById('toastMsg');
+        toast.textContent = text;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && cartDrawer.classList.contains('open')) {
+            closeCartDrawer();
         }
+    });
 
-        // --- Toast Notification ---
-        let toastTimer;
-        function showToast(text) {
-            const toast = document.getElementById('toastMsg');
-            toast.textContent = text;
-            toast.classList.add('show');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
-        }
+    document.addEventListener('DOMContentLoaded', () => {
+        let savedLang = 'en';
+        try { savedLang = localStorage.getItem('kroma_lang') || 'en'; } catch (_) {}
+        applyLang(savedLang);
+        renderCart();
+    });
+</script>
 
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && cartDrawer.classList.contains('open')) {
-                closeCartDrawer();
-            }
-        });
-
-        // --- Restore Language & Cart on Load ---
-        document.addEventListener('DOMContentLoaded', () => {
-            const savedLang = localStorage.getItem('kroma_lang') || 'en';
-            setLang(savedLang);
-            renderCart();
-        });
-    </script>
 </body>
 </html>
