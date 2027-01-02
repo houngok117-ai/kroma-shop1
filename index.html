@@ -2149,10 +2149,10 @@
 
 <script>
     (function () {
-        const BACKEND_URL =
-            location.hostname === 'localhost' || location.hostname === '127.0.0.1'
-                ? `${location.origin}/api/telegram-checkout`
-                : 'https://YOUR-DEPLOYED-BACKEND.onrender.com/api/telegram-checkout';
+       const BACKEND_URL =
+          location.hostname === 'localhost' || location.hostname === '127.0.0.1'
+            ? `${location.origin}/api/telegram-checkout`
+          : 'https://kroma-shop.onrender.com/api/telegram-checkout';
 
         function formatInvoice(items, subtotal, phone, location, lang) {
             const invoiceNo = 'KRM-' + Date.now().toString().slice(-6);
